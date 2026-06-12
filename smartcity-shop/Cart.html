@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCity | Cart Checkout</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+  <style>
+    /* CART PAGE SPECIFIC STYLES */
+    .promo-banner {
+      background: linear-gradient(135deg, #fff9e6 0%, #fffbf0 100%);
+      border-bottom: 1px solid var(--line);
+      padding: 1.2rem 0;
+    }
+
+    .banner-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .promo-offer {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .offer-badge {
+      background: #d4e157;
+      color: #ff4444;
+      padding: 0.5rem 1rem;
+      border-radius: var(--r-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .free-delivery {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #1fb5a7;
+      font-weight: 600;
+    }
+
+    .delivery-bar {
+      width: 200px;
+      height: 8px;
+      background: #e8e8e8;
+      border-radius: 4px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    .delivery-progress {
+      height: 100%;
+      background: linear-gradient(90deg, #1fb5a7 0%, #00c9a7 100%);
+      width: 60%;
+    }
+
+    .checkout-wrap {
+      width: min(1260px, 92%);
+      margin: 2rem auto 3rem;
+      display: grid;
+      gap: 2rem;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+
+    .page-head h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3.5vw, 2rem);
+      font-weight: 800;
+    }
+
+    .back-link {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      border-radius: var(--r-sm);
+      padding: 0.55rem 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink);
+      transition: all 0.18s;
+    }
+
+    .back-link:hover {
+      background: #f5f5f5;
+    }
+
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      background: var(--bg);
+      box-shadow: var(--shadow);
+      padding: 1.5rem;
+    }
+
+    .panel h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel h2::before {
+      content: '';
+      display: inline-block;
+      width: 24px;
+      height: 24px;
+      margin-right: 0.3rem;
+    }
+
+    .panel h2.cart-title::before {
+      content: '🛒';
+      font-size: 1.2rem;
+    }
+
+    .panel h2.order-title::before {
+      content: '📋';
+      font-size: 1.2rem;
+    }
+
+    .cart-list {
+      display: grid;
+      gap: 1.2rem;
+    }
+
+    .cart-item {
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 1rem;
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 1rem;
+      align-items: start;
+      transition: all 0.22s;
+    }
+
+    .cart-item:hover {
+      border-color: var(--line-2);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .item-image {
+      width: 100px;
+      height: 100px;
+      background: #f5f5f5;
+      border-radius: var(--r-sm);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+    }
+
+    .item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .item-details {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .item-name {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.95rem;
+    }
+
+    .item-desc {
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.4;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.6rem;
+      width: fit-content;
+    }
+
+    .qty-btn {
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      border-radius: var(--r-xs);
+      width: 36px;
+      height: 36px;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      line-height: 1;
+      padding: 0;
+      font-size: 1.1rem;
+      transition: all 0.15s;
+    }
+
+    .qty-btn:hover {
+      background: #f5f5f5;
+      border-color: #1fb5a7;
+      color: #1fb5a7;
+    }
+
+    .qty-display {
+      font-weight: 600;
+      min-width: 45px;
+      text-align: center;
+    }
+
+    .item-price {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    .price-value {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #ff4444;
+    }
+
+    .remove-btn {
+      border: none;
+      background: #fff5f1;
+      color: #ff4444;
+      border-radius: var(--r-xs);
+      padding: 0.5rem 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.8rem;
+      transition: all 0.15s;
+    }
+
+    .remove-btn:hover {
+      background: #ffe8e0;
+    }
+
+    .empty-note {
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: var(--r-lg);
+      padding: 2rem;
+      text-align: center;
+      font-size: 0.95rem;
+    }
+
+    .saved-section {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .saved-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      color: #ff4444;
+    }
+
+    .saved-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .saved-item {
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 0.8rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s;
+    }
+
+    .saved-item:hover {
+      border-color: #1fb5a7;
+      transform: translateY(-2px);
+    }
+
+    .saved-thumb {
+      width: 100%;
+      height: 80px;
+      background: #f5f5f5;
+      border-radius: var(--r-sm);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .saved-name {
+      font-weight: 600;
+      font-size: 0.8rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .saved-price {
+      color: #ff4444;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* ORDER SUMMARY */
+    .summary-section {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .summary-row .label {
+      font-weight: 500;
+    }
+
+    .summary-row .value {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .summary-row.discount .value {
+      color: #1fb5a7;
+    }
+
+    .summary-row.total {
+      border-top: 2px solid var(--line);
+      padding-top: 0.8rem;
+      margin-top: 0.8rem;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+
+    .summary-row.total .value {
+      font-family: var(--font-display);
+      font-weight: 800;
+      color: #ff4444;
+      font-size: 1.3rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background: #ff4444;
+      color: #fff;
+      border: none;
+      border-radius: var(--r-sm);
+      padding: 1rem;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all 0.22s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .checkout-btn:hover:not(:disabled) {
+      background: #e63030;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(255, 68, 68, 0.4);
+    }
+
+    .checkout-btn:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .pay-methods {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .pay-icon {
+      width: 40px;
+      height: 28px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      background: #f5f5f5;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pay-icon:hover {
+      border-color: #1fb5a7;
+      background: rgba(31, 181, 167, 0.1);
+    }
+
+    .trust-badges {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+    }
+
+    .badge-icon {
+      font-size: 1.8rem;
+    }
+
+    .badge-text {
+      display: grid;
+      gap: 0.2rem;
+      line-height: 1.3;
+    }
+
+    .badge-label {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.8rem;
+    }
+
+    .badge-desc {
+      color: var(--muted);
+      font-size: 0.7rem;
+    }
+
+    /* COMPLETE YOUR SETUP */
+    .complete-section {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: linear-gradient(135deg, #f0f0f0 0%, #fafafa 100%);
+      border-radius: var(--r-lg);
+      border: 1px solid var(--line);
+    }
+
+    .complete-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .complete-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .setup-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--r-sm);
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.22s;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .setup-item:hover {
+      border-color: #1fb5a7;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(31, 181, 167, 0.15);
+    }
+
+    .setup-thumb {
+      width: 100%;
+      height: 80px;
+      background: #f5f5f5;
+      border-radius: var(--r-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .setup-name {
+      font-weight: 600;
+      font-size: 0.8rem;
+      color: var(--ink);
+    }
+
+    .setup-price {
+      color: #ff4444;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .setup-add {
+      background: #d4e157;
+      color: #1a1a1a;
+      border: none;
+      border-radius: var(--r-xs);
+      padding: 0.4rem 0.6rem;
+      font-weight: 600;
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .setup-add:hover {
+      background: #c7d844;
+    }
+
+    .msg {
+      min-height: 1.1rem;
+      color: var(--brand-dark);
+      font-size: 0.92rem;
+      margin-top: 0.5rem;
+      font-weight: 600;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 980px) {
+      .checkout-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .saved-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .complete-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .trust-badges {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .checkout-wrap {
+        margin: 1rem auto 2rem;
+      }
+
+      .cart-item {
+        grid-template-columns: 80px 1fr;
+        gap: 0.8rem;
+      }
+
+      .item-price {
+        grid-column: 2;
+        justify-self: flex-start;
+        margin-top: -0.5rem;
+      }
+
+      .remove-btn {
+        grid-column: 2;
+        width: fit-content;
+      }
+
+      .saved-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .complete-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trust-badges {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">⚡SmartCity</a>
+      <input type="text" class="search" placeholder="Search cases, chargers, earbuds...">
+      <div class="nav-links">
+        <a href="index.html">Wishlist <span style="background: #d4e157; color: #ff4444; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 700; font-size: 0.7rem; margin-left: 0.2rem;">12</span></a>
+        <a href="Cart.html" style="color: #d4e157;">Cart <span id="cartBadge" style="background: #fff; color: #ff4444; padding: 0.1rem 0.4rem; border-radius: 4px; font-weight: 700; font-size: 0.7rem; margin-left: 0.2rem;">0</span></a>
+      </div>
+      <img src="https://via.placeholder.com/40" alt="Profile" style="width: 40px; height: 40px; border-radius: 50%;">
+    </div>
+  </header>
+
+  <!-- FREE DELIVERY BANNER -->
+  <section class="promo-banner">
+    <div class="container banner-content">
+      <div class="promo-offer">
+        <div class="offer-badge">Unlock KSh 300 Off</div>
+        <div>
+          <small style="color: #4a4a4a;">Use code at checkout</small>
+          <div style="font-weight: 700; color: #1fb5a7;">SMART300</div>
+        </div>
+      </div>
+      <div class="free-delivery">
+        <span>🚚 You're KSh 750 away from FREE delivery!</span>
+      </div>
+      <div>
+        <div class="delivery-bar">
+          <div class="delivery-progress"></div>
+        </div>
+        <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #7a7a7a;">
+          <span>KSh 0</span>
+          <span>Free Delivery</span>
+          <span>KSh 1,800</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="checkout-wrap">
+    <!-- PAGE HEAD -->
+    <section class="page-head">
+      <h1>My Cart (4)</h1>
+      <button class="back-link" onclick="clearCart()" style="background: #ffe8e0; color: #ff4444;">🗑️ Clear Cart</button>
+    </section>
+
+    <!-- CHECKOUT GRID -->
+    <section class="checkout-grid">
+      <!-- LEFT: CART ITEMS -->
+      <article class="panel">
+        <h2 class="cart-title">Shopping Cart</h2>
+        <div id="cartList" class="cart-list"></div>
+      </article>
+
+      <!-- RIGHT: ORDER SUMMARY -->
+      <aside class="panel">
+        <h2 class="order-title">Order Summary</h2>
+        
+        <div class="summary-section">
+          <div class="summary-row">
+            <span class="label">Subtotal (4 items)</span>
+            <span class="value" id="sumSubtotal">KES 6,790</span>
+          </div>
+          <div class="summary-row">
+            <span class="label">Delivery</span>
+            <span class="value" id="sumShipping">KES 150</span>
+          </div>
+          <div class="summary-row discount">
+            <span class="label">Discount (SMART300)</span>
+            <span class="value">- KES 300</span>
+          </div>
+          <div class="summary-row total">
+            <span class="label">Total</span>
+            <span class="value" id="sumTotal">KES 6,640</span>
+          </div>
+        </div>
+
+        <div style="text-align: center; color: #1fb5a7; font-weight: 600; font-size: 0.85rem; margin-top: 0.8rem;">
+          ✓ You're saving KES 300 today! 💚
+        </div>
+
+        <button class="checkout-btn" id="payNow">Proceed to Checkout →</button>
+
+        <div class="pay-methods">
+          <div class="pay-icon">M-Pesa</div>
+          <div class="pay-icon">Visa</div>
+          <div class="pay-icon">MC</div>
+          <div class="pay-icon">Pay</div>
+        </div>
+
+        <!-- TRUST BADGES -->
+        <div class="trust-badges">
+          <div class="badge">
+            <div class="badge-icon">🚚</div>
+            <div class="badge-text">
+              <div class="badge-label">Same-Day Delivery</div>
+              <div class="badge-desc">Nairobi & selected areas</div>
+            </div>
+          </div>
+          <div class="badge">
+            <div class="badge-icon">↩️</div>
+            <div class="badge-text">
+              <div class="badge-label">7-Day Returns</div>
+              <div class="badge-desc">No questions asked</div>
+            </div>
+          </div>
+          <div class="badge">
+            <div class="badge-icon">🔒</div>
+            <div class="badge-text">
+              <div class="badge-label">Secure Checkout</div>
+              <div class="badge-desc">100% Protected</div>
+            </div>
+          </div>
+          <div class="badge">
+            <div class="badge-icon">⏱️</div>
+            <div class="badge-text">
+              <div class="badge-label">12-Month Warranty</div>
+              <div class="badge-desc">Peace of mind</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SAVED FOR LATER -->
+    <section class="panel" style="margin-top: 1rem;">
+      <div class="saved-section">
+        <div class="saved-header">
+          ❤️ Saved for Later (2)
+          <a href="#" style="color: var(--ink); font-weight: 400; font-size: 0.8rem;">View All</a>
+        </div>
+        <div class="saved-grid">
+          <div class="saved-item" onclick="addToCart('SmartCity Nighte Case', 1890)">
+            <div class="saved-thumb">📱</div>
+            <div class="saved-name">SmartCity Nighte Case</div>
+            <div class="saved-name" style="color: #7a7a7a; font-size: 0.75rem;">for iPhone 14 Pro</div>
+            <div class="saved-price">KES 1,890</div>
+          </div>
+          <div class="saved-item" onclick="addToCart('SmartCity Car Mount', 1390)">
+            <div class="saved-thumb">🚗</div>
+            <div class="saved-name">SmartCity Car Mount</div>
+            <div class="saved-name" style="color: #7a7a7a; font-size: 0.75rem;">Magnetic Dashboard Holder</div>
+            <div class="saved-price">KES 1,390</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLETE YOUR SETUP -->
+    <section class="complete-section">
+      <div class="complete-header">
+        ✨ Complete Your Setup
+      </div>
+      <div class="complete-grid">
+        <div class="setup-item">
+          <div class="setup-thumb">🔌</div>
+          <div class="setup-name">SmartCity USB-C Cable</div>
+          <div class="setup-name" style="color: #7a7a7a; font-size: 0.75rem;">1m Nylon Braided</div>
+          <div class="setup-price">KES 690</div>
+          <button class="setup-add" onclick="addToCart('SmartCity USB-C Cable', 690)">+ Add</button>
+        </div>
+        <div class="setup-item">
+          <div class="setup-thumb">📱</div>
+          <div class="setup-name">SmartCity Phone Stand</div>
+          <div class="setup-name" style="color: #7a7a7a; font-size: 0.75rem;">Adjustable Desk Stand</div>
+          <div class="setup-price">KES 890</div>
+          <button class="setup-add" onclick="addToCart('SmartCity Phone Stand', 890)">+ Add</button>
+        </div>
+        <div class="setup-item">
+          <div class="setup-thumb">🔋</div>
+          <div class="setup-name">SmartCity Power Bank</div>
+          <div class="setup-name" style="color: #7a7a7a; font-size: 0.75rem;">20000mAh 65W</div>
+          <div class="setup-price">KES 2,490</div>
+          <button class="setup-add" onclick="addToCart('SmartCity Power Bank', 2490)">+ Add</button>
+        </div>
+        <div class="setup-item">
+          <div class="setup-thumb">🎧</div>
+          <div class="setup-name">SmartCity Earbuds Pro</div>
+          <div class="setup-name" style="color: #7a7a7a; font-size: 0.75rem;">Noise Cancelling</div>
+          <div class="setup-price">KES 3,899</div>
+          <button class="setup-add" onclick="addToCart('SmartCity Earbuds Pro', 3899)">+ Add</button>
+        </div>
+        <div class="setup-item">
+          <div class="setup-thumb">🔒</div>
+          <div class="setup-name">Glass Screen Protector</div>
+          <div class="setup-name" style="color: #7a7a7a; font-size: 0.75rem;">Tempered Glass 9H</div>
+          <div class="setup-price">KES 390</div>
+          <button class="setup-add" onclick="addToCart('Glass Screen Protector', 390)">+ Add</button>
+        </div>
+        <div class="setup-item">
+          <div class="setup-thumb">🧪</div>
+          <div class="setup-name">Cleaning Kit</div>
+          <div class="setup-name" style="color: #7a7a7a; font-size: 0.75rem;">Pro Smartphone Cleaner</div>
+          <div class="setup-price">KES 290</div>
+          <button class="setup-add" onclick="addToCart('Cleaning Kit', 290)">+ Add</button>
+        </div>
+      </div>
+    </section>
+
+    <p id="checkoutMsg" class="msg" role="status" aria-live="polite"></p>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="foot">
+    <div class="container footer-grid">
+      <div class="footer-column">
+        <h4>⚡ SmartCity</h4>
+        <p style="font-size: 0.8rem; margin-bottom: 1rem;">Your lifestyle. Your tech. Your SmartCity.</p>
+        <div style="display: flex; gap: 0.8rem;">
+          <a href="#" style="font-size: 1.2rem;">📱</a>
+          <a href="#" style="font-size: 1.2rem;">📷</a>
+          <a href="#" style="font-size: 1.2rem;">𝕏</a>
+        </div>
+      </div>
+      <div class="footer-column">
+        <h4>Shop</h4>
+        <a href="#">All Products</a>
+        <a href="#">Deals</a>
+        <a href="#">Best Sellers</a>
+      </div>
+      <div class="footer-column">
+        <h4>Help</h4>
+        <a href="#">FAQs</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-column">
+        <h4>About</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 SmartCity. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const CART_KEY = "smartcity_cart";
+    const SALES_KEY = "smartcity_sales";
+    const INVENTORY_KEY = "smartcity_inventory";
+    const ADMIN_PRODUCTS_KEY = "smartcity_admin_products";
+    const SHIPPING_FEE = 150;
+    const formatter = new Intl.NumberFormat("en-KE", {
+      style: "currency",
+      currency: "KES",
+      minimumFractionDigits: 0
+    });
+
+    const cartList = document.getElementById("cartList");
+    const sumItems = document.getElementById("sumItems");
+    const sumSubtotal = document.getElementById("sumSubtotal");
+    const sumShipping = document.getElementById("sumShipping");
+    const sumTotal = document.getElementById("sumTotal");
+    const checkoutMsg = document.getElementById("checkoutMsg");
+    const cartBadge = document.getElementById("cartBadge");
+
+    const seedProducts = [
+      { id: "armor-shock-case", name: "Armor Shock Case", category: "cases", price: 2200, stock: 24, source: "Shop" },
+      { id: "clear-magsafe-case", name: "Clear MagSafe Case", category: "cases magsafe", price: 1900, stock: 18, source: "Shop" },
+      { id: "65w-fast-charger", name: "65W Fast Charger", category: "chargers", price: 4000, stock: 12, source: "Shop" },
+      { id: "braided-usbc-cable", name: "Braided USB-C Cable", category: "chargers cables", price: 1500, stock: 35, source: "Shop" },
+      { id: "power-bank-10000", name: "10,000mAh Power Bank", category: "powerbanks chargers", price: 3500, stock: 16, source: "Shop" },
+      { id: "true-wireless-buds", name: "True Wireless Buds", category: "audio earbuds", price: 6000, stock: 10, source: "Shop" },
+      { id: "lavalier-mic", name: "Clip-On Lavalier Mic", category: "audio", price: 3000, stock: 15, source: "Shop" },
+      { id: "tempered-glass-protector", name: "Tempered Glass Protector", category: "screen", price: 1200, stock: 40, source: "Shop" },
+      { id: "dashboard-mount", name: "Dashboard Phone Mount", category: "mounts", price: 1900, stock: 20, source: "Shop" },
+      { id: "bike-mount", name: "Bike Handlebar Mount", category: "mounts", price: 2200, stock: 11, source: "Shop" }
+    ];
+
+    // EMOJI MAP FOR PRODUCTS
+    const productEmojis = {
+      "SmartCity Vibes Case": "🎨",
+      "SmartCity Buds Lite": "🎧",
+      "SmartCity 20W PD Charger": "🔌",
+      "SmartCity Clear Shield": "🔒",
+      "SmartCity Nighte Case": "📱",
+      "SmartCity Car Mount": "🚗",
+      "SmartCity USB-C Cable": "🔌",
+      "SmartCity Phone Stand": "📱",
+      "SmartCity Power Bank": "🔋",
+      "SmartCity Earbuds Pro": "🎧",
+      "Glass Screen Protector": "🛡️",
+      "Cleaning Kit": "🧹"
+    };
+
+    function getCartItems() {
+      try {
+        const raw = localStorage.getItem(CART_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function setCartItems(items) {
+      localStorage.setItem(CART_KEY, JSON.stringify(items));
+    }
+
+    function readJSON(key, fallback) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key));
+        return parsed ?? fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writeJSON(key, value) {
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function escapeHTML(value) {
+      const chars = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+      return String(value ?? "").replace(/[&<>"']/g, (char) => chars[char]);
+    }
+
+    function getAdminProducts() {
+      const products = readJSON(ADMIN_PRODUCTS_KEY, []);
+      return Array.isArray(products) ? products : [];
+    }
+
+    function getInventory() {
+      const saved = readJSON(INVENTORY_KEY, {});
+      seedProducts.forEach((product) => {
+        if (!saved[product.name]) saved[product.name] = { ...product };
+      });
+      getAdminProducts().forEach((product) => {
+        if (!saved[product.name]) {
+          saved[product.name] = {
+            id: product.id,
+            name: product.name,
+            category: product.category,
+            price: Number(product.price) || 0,
+            stock: Number(product.stock) || 0,
+            source: "Admin"
+          };
+        }
+      });
+      writeJSON(INVENTORY_KEY, saved);
+      return saved;
+    }
+
+    function recordSale(order) {
+      const sales = readJSON(SALES_KEY, []);
+      sales.push(order);
+      writeJSON(SALES_KEY, sales);
+    }
+
+    function reduceStock(items) {
+      const inventory = getInventory();
+      items.forEach((item) => {
+        if (inventory[item.name]) {
+          inventory[item.name].stock = Math.max(0, (Number(inventory[item.name].stock) || 0) - (Number(item.qty) || 0));
+        }
+      });
+      writeJSON(INVENTORY_KEY, inventory);
+      const adminProducts = getAdminProducts().map((product) => {
+        const record = inventory[product.name];
+        return record ? { ...product, stock: record.stock } : product;
+      });
+      writeJSON(ADMIN_PRODUCTS_KEY, adminProducts);
+    }
+
+    function totals(items) {
+      const itemsCount = items.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const shipping = itemsCount > 0 ? SHIPPING_FEE : 0;
+      const total = subtotal + shipping;
+      return { itemsCount, subtotal, shipping, total };
+    }
+
+    function updateCartBadge() {
+      const items = getCartItems();
+      const { itemsCount } = totals(items);
+      if (cartBadge) {
+        cartBadge.textContent = itemsCount;
+      }
+    }
+
+    function renderCart() {
+      const items = getCartItems();
+      const { itemsCount, subtotal, shipping, total } = totals(items);
+
+      cartList.innerHTML = "";
+
+      if (!items.length) {
+        cartList.innerHTML = '<div class="empty-note">🛒 Your cart is empty. <a href="index.html" style="color: #1fb5a7; font-weight: 600;">Continue Shopping</a></div>';
+      } else {
+        items.forEach((item) => {
+          const lineTotal = item.price * item.qty;
+          const emoji = productEmojis[item.name] || "📦";
+          const safeName = escapeHTML(item.name);
+          const row = document.createElement("div");
+          row.className = "cart-item";
+          row.innerHTML = `
+            <div class="item-image">${emoji}</div>
+            <div class="item-details">
+              <div class="item-name">${safeName}</div>
+              <div class="item-desc">Premium quality • Fast shipping</div>
+              <div class="qty-controls">
+                <button class="qty-btn" data-action="decrease" data-name="${safeName}">−</button>
+                <span class="qty-display">${item.qty}</span>
+                <button class="qty-btn" data-action="increase" data-name="${safeName}">+</button>
+              </div>
+            </div>
+            <div class="item-price">
+              <div class="price-value">${formatter.format(lineTotal)}</div>
+              <button class="remove-btn" data-action="remove" data-name="${safeName}">✕ Remove</button>
+            </div>
+          `;
+          cartList.appendChild(row);
+        });
+      }
+
+      // Update summary
+      sumSubtotal.textContent = formatter.format(subtotal);
+      sumShipping.textContent = formatter.format(shipping);
+      sumTotal.textContent = formatter.format(total);
+
+      // Update page title
+      const pageHead = document.querySelector(".page-head");
+      pageHead.querySelector("h1").textContent = `My Cart (${itemsCount})`;
+
+      // Enable/disable checkout button
+      const checkoutBtn = document.getElementById("payNow");
+      checkoutBtn.disabled = items.length === 0;
+
+      // Update cart badge
+      updateCartBadge();
+    }
+
+    function addToCart(name, price) {
+      const items = getCartItems();
+      const existing = items.find(item => item.name === name);
+      
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        items.push({ name, price, qty: 1 });
+      }
+      
+      setCartItems(items);
+      renderCart();
+      
+      // Show success message
+      checkoutMsg.textContent = `✓ Added "${name}" to cart!`;
+      checkoutMsg.style.color = "#1fb5a7";
+      setTimeout(() => {
+        checkoutMsg.textContent = "";
+      }, 2000);
+    }
+
+    function clearCart() {
+      if (confirm("Are you sure you want to clear your entire cart?")) {
+        localStorage.removeItem(CART_KEY);
+        renderCart();
+        checkoutMsg.textContent = "✓ Cart cleared!";
+        checkoutMsg.style.color = "#1fb5a7";
+        setTimeout(() => {
+          checkoutMsg.textContent = "";
+        }, 2000);
+      }
+    }
+
+    function updateItem(name, mode) {
+      const items = getCartItems();
+      const target = items.find((item) => item.name === name);
+      if (!target) return;
+
+      if (mode === "increase") {
+        target.qty += 1;
+      } else if (mode === "decrease") {
+        target.qty -= 1;
+      } else if (mode === "remove") {
+        target.qty = 0;
+      }
+
+      const cleaned = items.filter((item) => item.qty > 0);
+      setCartItems(cleaned);
+      renderCart();
+      checkoutMsg.textContent = "";
+    }
+
+    // Event delegation for cart controls
+    cartList.addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-action]");
+      if (!button) return;
+      const action = button.dataset.action;
+      const name = button.dataset.name;
+      updateItem(name, action);
+    });
+
+    // Checkout button
+    document.getElementById("payNow").addEventListener("click", (event) => {
+      event.preventDefault();
+      const items = getCartItems();
+      
+      if (items.length === 0) {
+        checkoutMsg.textContent = "❌ Your cart is empty!";
+        checkoutMsg.style.color = "#ff4444";
+        return;
+      }
+
+      const { total } = totals(items);
+      const orderId = "SC-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
+      
+      checkoutMsg.textContent = `✓ Order ${orderId} placed! Total: ${formatter.format(total)}. Redirecting...`;
+      checkoutMsg.style.color = "#1fb5a7";
+      
+      setTimeout(() => {
+        const order = {
+          orderId,
+          total,
+          items,
+          timestamp: new Date().toISOString()
+        };
+
+        // Store order details
+        localStorage.setItem("lastOrder", JSON.stringify(order));
+        recordSale(order);
+        reduceStock(items);
+        
+        // Clear cart
+        localStorage.removeItem(CART_KEY);
+        
+        // Redirect to orders page
+        window.location.href = "track_orders.html";
+      }, 1500);
+    });
+
+    // Initial render
+    renderCart();
+  </script>
+</body>
+</html>
