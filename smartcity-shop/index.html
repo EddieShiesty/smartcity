@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartCity Shop — Phone Accessories Nairobi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+  <style>
+    .card{cursor:pointer}
+    .card-link{text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:.5rem;flex:1}
+    .add-feedback{background:#1fb5a7!important;color:#fff!important}
+    .hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:#d4e157;color:#1a1a1a;border:1px solid rgba(212, 225, 87, .3);border-radius:var(--r-xs);padding:.32rem .85rem;font-size:.75rem;font-weight:700;letter-spacing:.05em}
+    .badge-dot{width:6px;height:6px;border-radius:50%;background:#ff4444;animation:pulse-dot 2s ease infinite}
+    @keyframes pulse-dot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.6}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="logo" href="index.html">SmartCity<span class="logo-dot"></span></a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+      <nav class="nav-links">
+        <a href="#products">Shop</a>
+        <a href="#deals">Deals</a>
+        <a href="Cart.html">Cart</a>
+      </nav>
+      <a class="cart" href="Cart.html">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Cart <span id="cartCount">0</span>
+      </a>
+    </div>
+  </header>
+
+  <nav class="category-nav">
+    <div class="container">
+      <div class="category-nav-wrapper">
+        <button class="cat-btn active" type="button" data-category="all" aria-pressed="true">All Categories</button>
+        <button class="cat-btn" type="button" data-category="cases" aria-pressed="false">Phone Cases</button>
+        <button class="cat-btn" type="button" data-category="chargers" aria-pressed="false">Chargers</button>
+        <button class="cat-btn" type="button" data-category="earbuds" aria-pressed="false">Earbuds</button>
+        <button class="cat-btn" type="button" data-category="cables" aria-pressed="false">Cables</button>
+        <button class="cat-btn" type="button" data-category="powerbanks" aria-pressed="false">Power Banks</button>
+        <button class="cat-btn" type="button" data-category="screen" aria-pressed="false">Screen Protectors</button>
+        <button class="cat-btn" type="button" data-category="magsafe" aria-pressed="false">MagSafe</button>
+        <button class="cat-btn" type="button" data-category="deals" aria-pressed="false">Deals</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-badge"><span class="badge-dot"></span> Fast delivery across Nairobi</div>
+        <h1>Style it.<br>Power it.<br>Live <span class="accent-word">Smart.</span></h1>
+        <p>Premium phone accessories — chargers, cases, audio — curated for Kenyan lifestyles.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#products">Shop Now</a>
+          <a class="btn btn-secondary" href="Cart.html">View Cart</a>
+        </div>
+      </div>
+      <img class="hero-image" src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=80" alt="Phone Accessories">
+    </section>
+
+    <div class="promo-section">
+      <div class="promo-card flash-deal">
+        <h3 class="promo-title">Flash Deal 🔥</h3>
+        <div class="promo-timer">
+          <span>02</span>
+          <span>hrs</span>
+          <span>56</span>
+          <span>mins</span>
+          <span>34</span>
+          <span>secs</span>
+        </div>
+        <p class="promo-subtitle">Baseus 20W PD Fast Charger</p>
+        <p style="font-size:1.2rem;font-weight:700;">KSh 1,199</p>
+        <p style="font-size:.9rem;opacity:.9;"><del>KSh 1,699</del> <span style="background:#ff4444;color:#fff;padding:.2rem .5rem;border-radius:4px;">-29% OFF</span></p>
+        <button class="btn" style="background:#fff;color:#ff4444;margin-top:1rem;width:100%;">Grab It Now</button>
+      </div>
+
+      <div class="promo-card main-promo">
+        <div class="smartfit-head">
+          <div>
+            <h3 class="promo-title">#SmartFits</h3>
+            <p class="promo-subtitle">Real setup ideas from SmartCity customers.</p>
+          </div>
+          <span class="smartfit-tag">Tag us & get featured</span>
+        </div>
+        <div class="smartfit-grid">
+          <article class="smartfit-card">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=360&q=80" alt="Creator phone setup with earbuds and charging cable" loading="lazy">
+            <div class="smartfit-copy">
+              <strong>Creator Kit</strong>
+              <span>Wireless buds + braided cable + clear case</span>
+            </div>
+          </article>
+          <article class="smartfit-card">
+            <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=360&q=80" alt="Minimal phone case setup on a desk" loading="lazy">
+            <div class="smartfit-copy">
+              <strong>Clean Daily</strong>
+              <span>MagSafe case + 20W charger + screen guard</span>
+            </div>
+          </article>
+          <article class="smartfit-card">
+            <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?w=360&q=80" alt="Travel desk setup with phone accessories" loading="lazy">
+            <div class="smartfit-copy">
+              <strong>On The Move</strong>
+              <span>Power bank + dashboard mount + USB-C cable</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="promo-card spin-win">
+        <h3 class="promo-title">Spin & Win</h3>
+        <p class="promo-subtitle">Win exciting prizes!</p>
+        <div style="margin:1.5rem 0;font-size:3rem;text-align:center">🎡</div>
+        <button class="btn" style="background:#ff4444;color:#fff;width:100%;margin-top:.5rem;">Spin Now</button>
+      </div>
+    </div>
+
+    <div class="stats-strip">
+      <div><div class="stat-num">2,400+</div><div class="stat-label">Happy customers</div></div>
+      <div><div class="stat-num">48 hrs</div><div class="stat-label">Avg. delivery</div></div>
+      <div><div class="stat-num">50+</div><div class="stat-label">Products</div></div>
+      <div><div class="stat-num">4.8★</div><div class="stat-label">Avg. rating</div></div>
+    </div>
+
+    <section id="products">
+      <div class="section-head">
+        <h2 class="section-title">Trending Right Now 🔥</h2>
+        <a class="see-all" href="#products">View all →</a>
+      </div>
+      <div class="tools">
+        <input id="search" class="search" type="search" placeholder="Search accessories…">
+        <select id="sort" class="sort">
+          <option value="default">Featured</option>
+          <option value="low">Price: Low → High</option>
+          <option value="high">Price: High → Low</option>
+        </select>
+      </div>
+      <div class="filters">
+        <button class="chip active" data-category="all">All</button>
+        <button class="chip" data-category="cases">Cases</button>
+        <button class="chip" data-category="chargers">Chargers</button>
+        <button class="chip" data-category="earbuds">Earbuds</button>
+        <button class="chip" data-category="cables">Cables</button>
+        <button class="chip" data-category="powerbanks">Power Banks</button>
+        <button class="chip" data-category="screen">Screen Protectors</button>
+        <button class="chip" data-category="magsafe">MagSafe</button>
+      </div>
+      <div class="grid" id="productGrid">
+        <article class="card" data-name="Armor Shock Case" data-price="2200" data-category="cases">
+          <a class="card-link" href="product.html?id=armor-shock-case">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=400&q=80" alt="Armor Shock Case" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-title">Armor Shock Case</div>
+              <p class="small">Dual-layer drop protection with matte finish.</p>
+              <div><span class="stars">★★★★★</span><span class="review-count">(42)</span></div>
+              <div class="meta"><span class="price">KES 2,200</span><button class="btn btn-primary add" style="padding:.45rem .8rem;font-size:.78rem;">Add</button></div>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-name="Clear MagSafe Case" data-price="1900" data-category="cases magsafe">
+          <a class="card-link" href="product.html?id=clear-magsafe-case">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&q=80" alt="Clear MagSafe Case" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-title">Clear MagSafe Case</div>
+              <p class="small">Slim transparent back with magnet ring support.</p>
+              <div><span class="stars">★★★★☆</span><span class="review-count">(28)</span></div>
+              <div class="meta"><span class="price">KES 1,900</span><button class="btn btn-primary add" style="padding:.45rem .8rem;font-size:.78rem;">Add</button></div>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-name="65W Fast Charger" data-price="4000" data-category="chargers">
+          <a class="card-link" href="product.html?id=65w-fast-charger">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80" alt="65W Fast Charger" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-title">65W Fast Charger</div>
+              <p class="small">USB-C PD for phones, tablets, and earbuds.</p>
+              <div><span class="stars">★★★★★</span><span class="review-count">(67)</span></div>
+              <div class="meta"><span class="price">KES 4,000</span><button class="btn btn-primary add" style="padding:.45rem .8rem;font-size:.78rem;">Add</button></div>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-name="Braided USB-C Cable" data-price="1500" data-category="chargers cables">
+          <a class="card-link" href="product.html?id=braided-usbc-cable">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400&q=80" alt="Braided USB-C Cable" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-title">Braided USB-C Cable</div>
+              <p class="small">1.5m reinforced cable, anti-tangle design.</p>
+              <div><span class="stars">★★★★☆</span><span class="review-count">(55)</span></div>
+              <div class="meta"><span class="price">KES 1,500</span><button class="btn btn-primary add" style="padding:.45rem .8rem;font-size:.78rem;">Add</button></div>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-name="10,000mAh Power Bank" data-price="3500" data-category="powerbanks chargers">
+          <a class="card-link" href="product.html?id=power-bank-10000">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80" alt="10,000mAh Power Bank" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-title">10,000mAh Power Bank</div>
+              <p class="small">Pocket backup power with dual USB output.</p>
+              <div><span class="stars">★★★★★</span><span class="review-count">(37)</span></div>
+              <div class="meta"><span class="price">KES 3,500</span><button class="btn btn-primary add" style="padding:.45rem .8rem;font-size:.78rem;">Add</button></div>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-name="True Wireless Buds" data-price="6000" data-category="audio earbuds">
+          <a class="card-link" href="product.html?id=true-wireless-buds">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&q=80" alt="True Wireless Buds" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-title">True Wireless Buds</div>
+              <p class="small">Noise-isolating with 24-hour battery case.</p>
+              <div><span class="stars">★★★★★</span><span class="review-count">(91)</span></div>
+              <div class="meta"><span class="price">KES 6,000</span><button class="btn btn-primary add" style="padding:.45rem .8rem;font-size:.78rem;">Add</button></div>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-name="Clip-On Lavalier Mic" data-price="3000" data-category="audio">
+          <a class="card-link" href="product.html?id=lavalier-mic">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1598653222000-6b7b7a552625?w=400&q=80" alt="Clip-On Lavalier Mic" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-title">Clip-On Lavalier Mic</div>
+              <p class="small">Compact mic for reels, calls, and lessons.</p>
+              <div><span class="stars">★★★★☆</span><span class="review-count">(33)</span></div>
+              <div class="meta"><span class="price">KES 3,000</span><button class="btn btn-primary add" style="padding:.45rem .8rem;font-size:.78rem;">Add</button></div>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-name="Tempered Glass Protector" data-price="1200" data-category="screen">
+          <a class="card-link" href="product.html?id=tempered-glass-protector">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=400&q=80" alt="Tempered Glass Protector" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-title">Tempered Glass Protector</div>
+              <p class="small">Crystal-clear edge-to-edge scratch protection.</p>
+              <div><span class="stars">★★★★★</span><span class="review-count">(44)</span></div>
+              <div class="meta"><span class="price">KES 1,200</span><button class="btn btn-primary add" style="padding:.45rem .8rem;font-size:.78rem;">Add</button></div>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-name="Dashboard Phone Mount" data-price="1900" data-category="mounts">
+          <a class="card-link" href="product.html?id=dashboard-mount">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1494412651409-8963ce7935a7?w=400&q=80" alt="Dashboard Phone Mount" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-title">Dashboard Phone Mount</div>
+              <p class="small">360° grip with vibration-resistant clamp.</p>
+              <div><span class="stars">★★★★★</span><span class="review-count">(48)</span></div>
+              <div class="meta"><span class="price">KES 1,900</span><button class="btn btn-primary add" style="padding:.45rem .8rem;font-size:.78rem;">Add</button></div>
+            </div>
+          </a>
+        </article>
+        <article class="card" data-name="Bike Handlebar Mount" data-price="2200" data-category="mounts">
+          <a class="card-link" href="product.html?id=bike-mount">
+            <div class="thumb"><img src="https://images.unsplash.com/photo-1571068316344-75bc76f77890?w=400&q=80" alt="Bike Handlebar Mount" loading="lazy"></div>
+            <div class="card-body">
+              <div class="card-title">Bike Handlebar Mount</div>
+              <p class="small">Secure locking for city and trail rides.</p>
+              <div><span class="stars">★★★★☆</span><span class="review-count">(19)</span></div>
+              <div class="meta"><span class="price">KES 2,200</span><button class="btn btn-primary add" style="padding:.45rem .8rem;font-size:.78rem;">Add</button></div>
+            </div>
+          </a>
+        </article>
+      </div>
+      <p id="emptyState" class="empty-state hidden">No products match your search.</p>
+    </section>
+
+    <div class="bundles-section">
+      <div class="bundle-header">
+        <h3>Smart Bundles 📦</h3>
+        <span style="font-size:.9rem;opacity:.9;">More code. More free</span>
+      </div>
+      <div class="bundles-grid">
+        <div class="bundle-card">
+          <div>Case + Cable + Power Bank</div>
+          <strong>KSh 3,299</strong>
+          <p><del>KSh 4,796</del></p>
+          <span class="bundle-badge">SAVE 31%</span>
+        </div>
+        <div class="bundle-card">
+          <div>Charger + 3 Cables</div>
+          <strong>KSh 2,499</strong>
+          <p><del>KSh 3,500</del></p>
+          <span class="bundle-badge">SAVE 28%</span>
+        </div>
+        <div class="bundle-card">
+          <div>Full Accessory Kit</div>
+          <strong>KSh 5,999</strong>
+          <p><del>KSh 8,200</del></p>
+          <span class="bundle-badge">SAVE 26%</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="creator-picks">
+      <div class="creator-header">
+        <h2 class="section-title">Creator Picks 😎</h2>
+        <a class="see-all" href="#products">See all →</a>
+      </div>
+      <div class="creator-grid">
+        <div class="creator-card">
+          <div class="creator-avatar">@</div>
+          <div class="creator-name">@mech_mwangi</div>
+          <div class="creator-pick-count">8 products picked</div>
+        </div>
+        <div class="creator-card">
+          <div class="creator-avatar">@</div>
+          <div class="creator-name">@ech_imam</div>
+          <div class="creator-pick-count">5 products picked</div>
+        </div>
+        <div class="creator-card">
+          <div class="creator-avatar">@</div>
+          <div class="creator-name">@rah_ash</div>
+          <div class="creator-pick-count">12 products picked</div>
+        </div>
+        <div class="creator-card">
+          <div class="creator-avatar">@</div>
+          <div class="creator-name">@middleway</div>
+          <div class="creator-pick-count">6 products picked</div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin:3rem 0;padding:2rem;background:linear-gradient(135deg, #fff9f5 0%, #fffbf8 100%);border-radius:var(--r-xl);border:1px solid var(--line)">
+      <div class="section-title" style="margin-bottom:2rem;">Real People. Real Reviews. 👥</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem">
+        <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:1.5rem;display:grid;gap:0.8rem">
+          <div style="display:flex;align-items:center;gap:0.8rem">
+            <div style="width:40px;height:40px;background:linear-gradient(135deg,#ff4444,#1fb5a7);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold">BR</div>
+            <div>
+              <div style="font-weight:700;color:var(--ink)">Briana, Ken</div>
+              <div style="color:var(--muted);font-size:0.85rem">⭐⭐⭐⭐⭐ super strong & looks good 😍</div>
+            </div>
+          </div>
+          <p style="color:var(--ink);font-size:0.95rem;line-height:1.6">This case is amazing quality. Arrived in great condition and fits my iPhone 14 Pro perfectly. Customer service was super helpful!</p>
+          <div style="color:#1fb5a7;font-weight:600;font-size:0.85rem">Verified Purchase</div>
+        </div>
+
+        <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:1.5rem;display:grid;gap:0.8rem">
+          <div style="display:flex;align-items:center;gap:0.8rem">
+            <div style="width:40px;height:40px;background:linear-gradient(135deg,#1fb5a7,#00c9a7);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:bold">GJ</div>
+            <div>
+              <div style="font-weight:700;color:var(--ink)">Glenn, Jablins</div>
+              <div style="color:var(--muted);font-size:0.85rem">⭐⭐⭐⭐⭐ Fast charging game changer!</div>
+            </div>
+          </div>
+          <p style="color:var(--ink);font-size:0.95rem;line-height:1.6">Got the 20W charger last week. The fast charging is unreal compared to my old charger. Worth every shilling!</p>
+          <div style="color:#1fb5a7;font-weight:600;font-size:0.85rem">Verified Purchase</div>
+        </div>
+
+        <div style="background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:1.5rem;display:grid;gap:0.8rem">
+          <div style="display:flex;align-items:center;gap:0.8rem">
+            <div style="width:40px;height:40px;background:linear-gradient(135deg,#d4e157,#c7d844);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#1a1a1a;font-weight:bold">DB</div>
+            <div>
+              <div style="font-weight:700;color:var(--ink)">Dakston, Mikson</div>
+              <div style="color:var(--muted);font-size:0.85rem">⭐⭐⭐⭐⭐ Should it say crystal clear</div>
+            </div>
+          </div>
+          <p style="color:var(--ink);font-size:0.95rem;line-height:1.6">The screen protector is crystal clear - you'd never know it's there. Perfect fit and super protective. Best buy I've made for my phone!</p>
+          <div style="color:#1fb5a7;font-weight:600;font-size:0.85rem">Verified Purchase</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="community-section">
+      <div class="community-header">
+        <h3>SmartCity Community 👥</h3>
+        <span style="font-size:.9rem;">Join the vibe. Share your setup.</span>
+      </div>
+      <div class="community-items">
+        <div class="community-item">
+          <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=300&q=80" alt="Setup photo" style="border-radius:var(--r-lg)">
+        </div>
+        <div class="community-item">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&q=80" alt="Setup photo" style="border-radius:var(--r-lg)">
+        </div>
+        <div class="community-item">
+          <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=80" alt="Setup photo" style="border-radius:var(--r-lg)">
+        </div>
+        <div class="community-item">
+          <img src="https://images.unsplash.com/photo-1488590528505-98d2b471b88d?w=300&q=80" alt="Setup photo" style="border-radius:var(--r-lg)">
+        </div>
+      </div>
+      <div style="margin-top:2rem;text-align:center">
+        <p style="margin-bottom:1rem">Join Now →</p>
+      </div>
+    </div>
+
+    <section id="deals" class="deal">
+      <div>
+        <h2>Weekend Deal: 15% Off Charging Bundles</h2>
+        <p class="small">Use code <strong>POWER15</strong> at checkout. Valid this weekend only.</p>
+      </div>
+      <button class="btn btn-secondary" style="background:#fff;color:#ff4444;">Claim Offer</button>
+    </section>
+
+    <footer class="foot">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div style="font-family:var(--font-display);font-size:1.3rem;font-weight:800;letter-spacing:-.03em;margin-bottom:.5rem;color:var(--ink)">SmartCity</div>
+            <div style="font-size:.85rem;color:var(--muted);margin-bottom:1rem">Your lifestyle. Your tech. Your SmartCity.</div>
+            <div style="display:flex;gap:1rem">
+              <a href="#" style="color:var(--muted);text-decoration:none">Facebook</a>
+              <a href="#" style="color:var(--muted);text-decoration:none">Instagram</a>
+              <a href="#" style="color:var(--muted);text-decoration:none">Twitter</a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h4>Shop</h4>
+            <a href="#products">All Products</a>
+            <a href="#deals">Deals</a>
+            <a href="#products">Best Sellers</a>
+          </div>
+          <div class="footer-column">
+            <h4>Help</h4>
+            <a href="#">FAQs</a>
+            <a href="#">Warranty</a>
+            <a href="#">Contact Support</a>
+          </div>
+          <div class="footer-column">
+            <h4>About</h4>
+            <a href="#">About Us</a>
+            <a href="#">Careers</a>
+            <a href="#">Contact Us</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© 2026 SmartCity. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="wa-float">
+    <div class="wa-bubble" id="waBubble">Need help? Chat with us 👋</div>
+    <button class="wa-btn" id="waFloatBtn" aria-label="Chat on WhatsApp">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </button>
+  </div>
+
+  <script>
+    const CART_KEY="smartcity_cart";
+    const ADMIN_PRODUCTS_KEY="smartcity_admin_products";
+    const DEFAULT_PRODUCT_IMAGE="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&q=80";
+    let cards=[...document.querySelectorAll(".card")];
+    const categoryBtns=[...document.querySelectorAll(".cat-btn")];
+    const chips=[...document.querySelectorAll(".chip")];
+    const searchInput=document.getElementById("search");
+    const sortSelect=document.getElementById("sort");
+    const cartCount=document.getElementById("cartCount");
+    const productGrid=document.getElementById("productGrid");
+    const emptyState=document.getElementById("emptyState");
+    let currentCategory="all";
+    function getCart(){try{const r=localStorage.getItem(CART_KEY);const p=r?JSON.parse(r):[];return Array.isArray(p)?p:[]}catch{return[]}}
+    function setCart(items){localStorage.setItem(CART_KEY,JSON.stringify(items))}
+    function syncCount(){cartCount.textContent=getCart().reduce((s,i)=>s+i.qty,0)}
+    function getAdminProducts(){try{const p=JSON.parse(localStorage.getItem(ADMIN_PRODUCTS_KEY));return Array.isArray(p)?p:[]}catch{return[]}}
+    function renderAdminProducts(){
+      getAdminProducts().forEach(product=>{
+        if(!product?.name||document.querySelector(`.card[data-admin-id="${product.id}"]`))return;
+        const card=document.createElement("article");
+        card.className="card";
+        card.dataset.name=product.name;
+        card.dataset.price=String(Number(product.price)||0);
+        card.dataset.category=product.category||"";
+        card.dataset.adminId=product.id;
+        const link=document.createElement("a");
+        link.className="card-link";
+        link.href="product.html?id="+encodeURIComponent(product.id);
+        const thumb=document.createElement("div");
+        thumb.className="thumb";
+        const img=document.createElement("img");
+        img.src=product.image||DEFAULT_PRODUCT_IMAGE;
+        img.alt=product.name;
+        img.loading="lazy";
+        thumb.appendChild(img);
+        const body=document.createElement("div");
+        body.className="card-body";
+        const title=document.createElement("div");
+        title.className="card-title";
+        title.textContent=product.name;
+        const desc=document.createElement("p");
+        desc.className="small";
+        desc.textContent=product.desc||"Fresh arrival from SmartCity.";
+        const stars=document.createElement("div");
+        stars.innerHTML='<span class="stars">★★★★☆</span><span class="review-count">(New)</span>';
+        const meta=document.createElement("div");
+        meta.className="meta";
+        const price=document.createElement("span");
+        price.className="price";
+        price.textContent="KES "+(Number(product.price)||0).toLocaleString("en-KE");
+        const add=document.createElement("button");
+        add.className="btn btn-primary add";
+        add.type="button";
+        add.style.cssText="padding:.45rem .8rem;font-size:.78rem;";
+        add.textContent="Add";
+        meta.append(price,add);
+        body.append(title,desc,stars,meta);
+        link.append(thumb,body);
+        card.appendChild(link);
+        productGrid.appendChild(card);
+      });
+      cards=[...document.querySelectorAll(".card")];
+    }
+    function categoryMatches(card,category){return category==="all"||(card.dataset.category||"").split(/\s+/).includes(category)}
+    function syncCategoryControls(category){
+      categoryBtns.forEach(btn=>{const active=btn.dataset.category===category;btn.classList.toggle("active",active);btn.setAttribute("aria-pressed",String(active))});
+      chips.forEach(chip=>chip.classList.toggle("active",chip.dataset.category===category));
+    }
+    function applyFilters(){const text=searchInput.value.trim().toLowerCase();let any=false;cards.forEach(c=>{const ok=categoryMatches(c,currentCategory)&&c.dataset.name.toLowerCase().includes(text);c.classList.toggle("hidden",!ok);if(ok)any=true});if(emptyState){emptyState.textContent=currentCategory==="all"?"No products match your search.":"No products match this category yet.";emptyState.classList.toggle("hidden",any)}}
+    function selectCategory(category,scroll=true){
+      if(category==="deals"){syncCategoryControls(category);document.getElementById("deals")?.scrollIntoView({behavior:"smooth",block:"start"});return}
+      currentCategory=category;
+      if(searchInput)searchInput.value="";
+      syncCategoryControls(category);
+      applyFilters();
+      if(scroll)document.getElementById("products")?.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+    function sortCards(){const m=sortSelect.value;[...cards].sort((a,b)=>{const pa=parseFloat(a.dataset.price),pb=parseFloat(b.dataset.price);if(m==="low")return pa-pb;if(m==="high")return pb-pa;return 0}).forEach(c=>productGrid.appendChild(c))}
+    function bindAddButtons(){
+      document.querySelectorAll(".add").forEach(btn=>{
+        if(btn.dataset.bound)return;
+        btn.dataset.bound="true";
+        btn.addEventListener("click",e=>{
+          e.preventDefault();e.stopPropagation();
+          const card=btn.closest(".card");
+          const name=card.dataset.name;const price=parseFloat(card.dataset.price);
+          const items=getCart();const ex=items.find(i=>i.name===name);
+          if(ex)ex.qty++;else items.push({name,price,qty:1});
+          setCart(items);syncCount();
+          btn.textContent="✓";btn.classList.add("add-feedback");
+          setTimeout(()=>{btn.textContent="Add";btn.classList.remove("add-feedback")},1400);
+        });
+      });
+    }
+    renderAdminProducts();
+    categoryBtns.forEach(btn=>btn.addEventListener("click",()=>selectCategory(btn.dataset.category)));
+    chips.forEach(chip=>chip.addEventListener("click",()=>selectCategory(chip.dataset.category,false)));
+    searchInput.addEventListener("input",applyFilters);
+    sortSelect.addEventListener("change",sortCards);
+    document.querySelector(".nav-toggle")?.addEventListener("click",()=>document.body.classList.toggle("nav-open"));
+    bindAddButtons();
+    syncCount();
+    setTimeout(()=>document.getElementById("waBubble")?.classList.add("hidden"),5000);
+    document.getElementById("waFloatBtn").addEventListener("click",()=>window.open("https://wa.me/254700000000?text="+encodeURIComponent("Hello SmartCity! I need help."),"_blank"));
+  </script>
+</body>
+</html>
